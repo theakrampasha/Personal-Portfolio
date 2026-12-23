@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Page Not Found | Akram Pasha</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root {
+        --bg: #0a0a0a;
+        --fg: #ffffff;
+        --muted: #9ca3af;
+        --btn-bg: #ffffff;
+        --btn-fg: #111827;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #f9fafb;
+          --fg: #111827;
+          --muted: #4b5563;
+          --btn-bg: #111827;
+          --btn-fg: #ffffff;
+        }
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        min-height: 100vh;
+        background-color: var(--bg);
+        color: var(--fg);
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        text-align: center;
+      }
+      .eyebrow {
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        color: #f4845f;
+        margin-bottom: 1rem;
+      }
+      h1 {
+        font-size: clamp(3rem, 8vw, 6rem);
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        line-height: 1;
+        margin-bottom: 1rem;
+      }
+      p.desc {
+        color: var(--muted);
+        max-width: 28rem;
+        margin: 0 auto 2rem;
+        font-size: 1.05rem;
+        line-height: 1.6;
+      }
+      a.btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: 9999px;
+        background-color: var(--btn-bg);
+        color: var(--btn-fg);
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        text-decoration: none;
+        transition: transform 0.2s ease;
+      }
+      a.btn:hover {
+        transform: scale(1.05);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Error 404</p>
+      <h1>Page Not Found</h1>
+      <p class="desc">The page you are looking for does not exist or has been moved.</p>
+      <a class="btn" href="/">Back to Portfolio</a>
+    </main>
+  </body>
+</html>
