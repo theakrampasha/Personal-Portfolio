@@ -260,7 +260,7 @@ export function Hero() {
       case 'center':
         return {
           ...baseStyle,
-          transform: `translate3d(-50%, 0, 0) scale(${isMobile ? 1.25 : 1.68})`,
+          transform: `translate3d(-50%, 0, 0) scale(${isMobile ? 1.25 : 1.22})`,
           filter: 'blur(0px)',
           opacity: 1,
           zIndex: 20,
