@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { useRef } from 'react';
 import { Briefcase, ExternalLink } from 'lucide-react';
 import { TiltCard } from './TiltCard';
@@ -45,11 +45,11 @@ export function Experience() {
     <section id="experience" className="py-32 relative overflow-hidden bg-[#F9FAFB] dark:bg-[#0A0A0A] text-gray-900 dark:text-white">
 
       {/* Background ambient orbs */}
-      <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-[#F4845F] mix-blend-multiply dark:mix-blend-screen filter blur-[150px] opacity-40 dark:opacity-10 pointer-events-none animate-pulse"></div>
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-[#6EB5FF] mix-blend-multiply dark:mix-blend-screen filter blur-[150px] opacity-40 dark:opacity-10 pointer-events-none" style={{ animation: 'pulse 4s infinite alternate-reverse' }}></div>
+      <div aria-hidden="true" className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-[#F4845F] mix-blend-multiply dark:mix-blend-screen filter blur-[150px] opacity-40 dark:opacity-10 pointer-events-none animate-pulse"></div>
+      <div aria-hidden="true" className="absolute bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-[#6EB5FF] mix-blend-multiply dark:mix-blend-screen filter blur-[150px] opacity-40 dark:opacity-10 pointer-events-none" style={{ animation: 'pulse 4s infinite alternate-reverse' }}></div>
 
       {/* Animated Scrolling Background Text Watermark */}
-      <div className="absolute top-[30%] left-0 w-full overflow-hidden text-black/5 dark:text-white/5 transition-colors duration-1000 pointer-events-none select-none z-0">
+      <div aria-hidden="true" className="absolute top-[30%] left-0 w-full overflow-hidden text-black/5 dark:text-white/5 transition-colors duration-1000 pointer-events-none select-none z-0">
         <motion.div 
           animate={{ x: ["0%", "-50%"] }}
           transition={{ duration: 60, repeat: Infinity, ease: "linear" }}

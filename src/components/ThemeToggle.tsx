@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sun, Moon } from 'lucide-react';
 import { useTheme } from './ThemeProvider';
@@ -8,9 +7,12 @@ export function ThemeToggle() {
   const isDark = theme === 'dark';
 
   return (
-    <div 
+    <button
+      type="button"
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      className={`relative w-[60px] h-8 flex items-center rounded-full p-1 cursor-pointer transition-colors duration-300 shadow-inner ${
+      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      aria-pressed={isDark}
+      className={`relative w-[60px] h-8 flex items-center rounded-full p-1 cursor-pointer transition-colors duration-300 shadow-inner focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F4845F] ${
         isDark ? 'bg-white/10 border border-white/20' : 'bg-gray-200 border border-black/5'
       }`}
     >
@@ -31,7 +33,7 @@ export function ThemeToggle() {
               exit={{ y: 20, opacity: 0, rotate: 90 }}
               transition={{ duration: 0.15 }}
             >
-              <Moon size={14} className="text-slate-700" strokeWidth={2.5} />
+              <Moon size={14} className="text-slate-700" strokeWidth={2.5} aria-hidden="true" />
             </motion.div>
           ) : (
             <motion.div
@@ -41,11 +43,11 @@ export function ThemeToggle() {
               exit={{ y: -20, opacity: 0, rotate: -90 }}
               transition={{ duration: 0.15 }}
             >
-              <Sun size={14} className="text-orange-500" strokeWidth={2.5} />
+              <Sun size={14} className="text-orange-500" strokeWidth={2.5} aria-hidden="true" />
             </motion.div>
           )}
         </AnimatePresence>
       </motion.div>
-    </div>
+    </button>
   );
 }

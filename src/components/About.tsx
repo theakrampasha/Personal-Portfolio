@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useMotionTemplate, useMotionValue, useTransform, useSpring } from 'framer-motion';
-import { Award, Terminal, Zap } from 'lucide-react';
+import { Award } from 'lucide-react';
 import { FaJava, FaReact, FaPython, FaHtml5, FaCss3Alt, FaJs, FaBootstrap, FaDatabase, FaBrain, FaRobot } from 'react-icons/fa';
 import { SiSpringboot, SiMysql, SiHibernate } from 'react-icons/si';
 
@@ -83,7 +83,7 @@ function DockIcon({ skill, mouseX }: { skill: any, mouseX: any }) {
         boxShadow: `0 10px 30px -10px ${skill.color}80, inset 0 0 15px ${skill.color}20` 
       }}
     >
-      <skill.icon style={{ color: skill.color }} className="w-1/2 h-1/2 drop-shadow-md transition-transform group-hover:scale-110" />
+      <skill.icon aria-hidden="true" style={{ color: skill.color }} className="w-1/2 h-1/2 drop-shadow-md transition-transform group-hover:scale-110" />
       
       {/* Tooltip */}
       <span className="absolute -top-10 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-[10px] font-black tracking-widest uppercase whitespace-nowrap bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-3 py-1.5 rounded-lg shadow-xl pointer-events-none">
@@ -191,15 +191,18 @@ export function About() {
           {/* Card 1: Bio */}
           <SpotlightCard className="lg:col-span-2 p-10 flex flex-col justify-center">
             <h3 className="text-3xl font-black mb-6 text-zinc-900 dark:text-white tracking-tight h-9">
-              <Typewriter words={[
-                "Java Full Stack Developer",
-                "Python Developer",
-                "Frontend Developer",
-                "Backend Developer"
-              ]} />
+              <span className="sr-only">Java Full Stack Developer, Python Developer, Frontend Developer, Backend Developer</span>
+              <span aria-hidden="true">
+                <Typewriter words={[
+                  "Java Full Stack Developer",
+                  "Python Developer",
+                  "Frontend Developer",
+                  "Backend Developer"
+                ]} />
+              </span>
             </h3>
-            <p className="text-zinc-500 dark:text-zinc-400 text-xl leading-relaxed font-medium">
-              <span className="text-zinc-900 dark:text-zinc-200 font-bold">Java Full Stack Developer</span> with around 1 year of professional experience building scalable and reliable web applications. I work across the full development lifecycle, from designing robust backend services and database solutions to building responsive and user-friendly frontend interfaces. With hands-on experience in <span className="text-zinc-900 dark:text-zinc-200 font-bold">Java, Spring Boot, React.js, Python, and MySQL</span>, I focus on writing clean, maintainable code and delivering practical solutions that meet business requirements.
+            <p className="text-zinc-600 dark:text-zinc-400 text-xl leading-relaxed font-medium">
+              <span className="text-zinc-900 dark:text-zinc-200 font-bold">Software Engineer &amp; Java Full Stack Developer</span> with around 1 year of professional experience building scalable web and AI-powered applications. I work across the full development lifecycle, from designing robust backend services and database solutions to building responsive and user-friendly frontend interfaces. With hands-on experience in <span className="text-zinc-900 dark:text-zinc-200 font-bold">Java, Spring Boot, React.js, Python, and MySQL</span>, I focus on writing clean, maintainable code and delivering practical solutions that meet business requirements.
             </p>
           </SpotlightCard>
 
@@ -215,7 +218,7 @@ export function About() {
       </div>
 
       {/* Infinite Scrolling Marquee */}
-      <div className="mt-20 w-full overflow-hidden flex bg-black/5 dark:bg-white/[0.02] border-y border-black/10 dark:border-white/10 py-6 sm:py-8 relative">
+      <div aria-hidden="true" className="mt-20 w-full overflow-hidden flex bg-black/5 dark:bg-white/[0.02] border-y border-black/10 dark:border-white/10 py-6 sm:py-8 relative">
         {/* Fading Edges */}
         <div className="absolute inset-y-0 left-0 w-16 sm:w-32 bg-gradient-to-r from-[#F0F2F5] dark:from-[#0A0A0A] to-transparent z-10 pointer-events-none"></div>
         <div className="absolute inset-y-0 right-0 w-16 sm:w-32 bg-gradient-to-l from-[#F0F2F5] dark:from-[#0A0A0A] to-transparent z-10 pointer-events-none"></div>

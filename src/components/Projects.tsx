@@ -1,21 +1,24 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, X } from 'lucide-react';
-// @ts-ignore
-import pmsVideo from '../assets/project videos/pms video.mp4';
-// @ts-ignore
-import hrVideo from '../assets/project videos/hr video.mp4';
-// @ts-ignore
-import travelVideo from '../assets/project videos/travel video.mp4';
-// @ts-ignore
-import attendanceVideo from '../assets/project videos/Attendence video.mp4';
+import pmsPoster from '../assets/project-posters/pms-poster.webp';
+import hrPoster from '../assets/project-posters/hr-poster.webp';
+import attendancePoster from '../assets/project-posters/attendance-poster.webp';
+import travelPoster from '../assets/project-posters/travel-poster.webp';
+
+interface ActiveVideoState {
+  src: string;
+  poster: string;
+  title: string;
+}
 
 const projects = [
   {
     title: 'Performance Management System',
     date: 'Sep 2026 – Nov 2026',
     github: 'https://github.com/theakrampasha/Performance-Management-System',
-    video: pmsVideo,
+    poster: pmsPoster,
+    loadVideo: () => import('../assets/project videos/pms video.mp4').then((m) => m.default),
     points: [
       'Developed a web-based Performance Management System (PMS) to manage employee performance and evaluation workflows.',
       'Implemented KRA/KPI management, including KPI assignment, tracking, self-rating, and manager ratings.',
@@ -25,10 +28,11 @@ const projects = [
     ]
   },
   {
-    title: 'HR AI Portal',
+    title: 'HR Recruitment AI Portal',
     date: 'Jul 2026 – Aug 2026',
     github: 'https://github.com/theakrampasha/HR-Portal',
-    video: hrVideo,
+    poster: hrPoster,
+    loadVideo: () => import('../assets/project videos/hr video.mp4').then((m) => m.default),
     points: [
       'Developed an AI-powered Recruitment and Resume Analyzer to streamline candidate screening and hiring workflows.',
       'Implemented resume upload, job description matching, ATS scoring, and candidate shortlisting.',
@@ -41,7 +45,8 @@ const projects = [
     title: 'Attendance Management',
     date: 'Jun 2026 – Jul 2026',
     github: 'https://github.com/theakrampasha/Employee-Attendance-Management-System',
-    video: attendanceVideo,
+    poster: attendancePoster,
+    loadVideo: () => import('../assets/project videos/Attendence video.mp4').then((m) => m.default),
     points: [
       'Built an AMS supporting employee check-in/out and working-hours tracking, with a leave management and approval workflow, using React.js, Spring Boot, and MySQL.',
       'Developed HR and employee dashboards with email notifications for attendance and leave status updates.'
@@ -51,7 +56,8 @@ const projects = [
     title: 'Travel Request & Booking',
     date: 'Apr 2026 – May 2026',
     github: 'https://github.com/theakrampasha/Travel-Request-',
-    video: travelVideo,
+    poster: travelPoster,
+    loadVideo: () => import('../assets/project videos/travel video.mp4').then((m) => m.default),
     points: [
       'Developed a web-based Travel Management System to streamline business travel requests and approval workflows.',
       'Implemented trip booking, travel request management, and request verification for employees and managers.',
@@ -62,7 +68,15 @@ const projects = [
   }
 ];
 
-function ProjectCard({ proj, i, onPlayVideo }: { proj: typeof projects[0] & { video?: string }, i: number, onPlayVideo: (v: string) => void }) {
+function ProjectCard({
+  proj,
+  i,
+  onPlayVideo,
+}: {
+  proj: (typeof projects)[0];
+  i: number;
+  onPlayVideo: (proj: (typeof projects)[0]) => void;
+}) {
   return (
     <motion.div 
       initial={{ opacity: 0, y: 100 }}
@@ -107,32 +121,33 @@ function ProjectCard({ proj, i, onPlayVideo }: { proj: typeof projects[0] & { vi
                <motion.a 
                   href={proj.github} 
                   target="_blank" 
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${proj.title} source code on GitHub`}
                   whileHover={{ scale: 1.1, rotate: -2 }}
                   whileTap={{ scale: 0.9, rotate: 2 }}
                   className="group/github relative inline-flex items-center gap-2 px-6 py-3 bg-black/5 dark:bg-white/5 text-gray-900 dark:text-white font-bold text-xs uppercase tracking-wider rounded-full transition-shadow duration-300 border border-black/20 dark:border-white/20 overflow-hidden shadow-lg hover:shadow-[0_0_20px_rgba(255,255,255,0.2)]"
                 >
                   <div className="absolute inset-0 bg-gray-900 dark:bg-white translate-y-[100%] group-hover/github:translate-y-0 transition-transform duration-300 ease-out z-0"></div>
                   <div className="relative z-10 flex items-center gap-2 group-hover/github:text-white dark:group-hover/github:text-black transition-colors duration-300">
-                    <svg className="group-hover/github:scale-110 group-hover/github:-rotate-12 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                    <svg aria-hidden="true" className="group-hover/github:scale-110 group-hover/github:-rotate-12 transition-transform duration-300" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
                     View GitHub
                   </div>
                 </motion.a>
                 
-                {proj.video && (
-                  <motion.button 
-                    onClick={() => onPlayVideo(proj.video!)}
-                    whileHover={{ scale: 1.1, rotate: 2 }}
-                    whileTap={{ scale: 0.9, rotate: -2 }}
-                    className="group/demo relative inline-flex items-center justify-center px-6 py-3 bg-[#6EB5FF] text-black font-bold text-xs uppercase tracking-wider rounded-full transition-shadow duration-300 shadow-[0_0_20px_rgba(110,181,255,0.4)] hover:shadow-[0_0_35px_rgba(110,181,255,0.7)] overflow-hidden border border-[#6EB5FF]"
-                  >
-                    <div className="absolute inset-0 bg-white translate-y-[100%] group-hover/demo:translate-y-0 transition-transform duration-300 ease-out z-0"></div>
-                    <div className="relative z-10 flex items-center gap-2 group-hover/demo:text-[#3B82F6] transition-colors duration-300">
-                      <Play size={16} className="fill-current group-hover/demo:scale-110 group-hover/demo:rotate-12 transition-transform duration-300" />
-                      Demo Video
-                    </div>
-                  </motion.button>
-                )}
+                <motion.button 
+                  type="button"
+                  aria-label={`Watch ${proj.title} demo video`}
+                  onClick={() => onPlayVideo(proj)}
+                  whileHover={{ scale: 1.1, rotate: 2 }}
+                  whileTap={{ scale: 0.9, rotate: -2 }}
+                  className="group/demo relative inline-flex items-center justify-center px-6 py-3 bg-[#6EB5FF] text-black font-bold text-xs uppercase tracking-wider rounded-full transition-shadow duration-300 shadow-[0_0_20px_rgba(110,181,255,0.4)] hover:shadow-[0_0_35px_rgba(110,181,255,0.7)] overflow-hidden border border-[#6EB5FF]"
+                >
+                  <div className="absolute inset-0 bg-white translate-y-[100%] group-hover/demo:translate-y-0 transition-transform duration-300 ease-out z-0"></div>
+                  <div className="relative z-10 flex items-center gap-2 group-hover/demo:text-[#3B82F6] transition-colors duration-300">
+                    <Play size={16} className="fill-current group-hover/demo:scale-110 group-hover/demo:rotate-12 transition-transform duration-300" />
+                    Demo Video
+                  </div>
+                </motion.button>
              </div>
            </div>
         </div>
@@ -158,7 +173,7 @@ function ProjectCard({ proj, i, onPlayVideo }: { proj: typeof projects[0] & { vi
       </div>
       
       {/* Animated Scrolling Background Text Watermark */}
-      <div className="absolute bottom-[-10%] left-0 w-full overflow-hidden text-black/5 dark:text-white/10 group-hover:text-black/20 dark:group-hover:text-white/20 transition-colors duration-1000 pointer-events-none select-none z-0">
+      <div aria-hidden="true" className="absolute bottom-[-10%] left-0 w-full overflow-hidden text-black/5 dark:text-white/10 group-hover:text-black/20 dark:group-hover:text-white/20 transition-colors duration-1000 pointer-events-none select-none z-0">
         <motion.div 
           animate={{ x: ["0%", "-50%"] }}
           transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
@@ -174,7 +189,25 @@ function ProjectCard({ proj, i, onPlayVideo }: { proj: typeof projects[0] & { vi
 }
 
 export function Projects() {
-  const [activeVideo, setActiveVideo] = useState<string | null>(null);
+  const [activeVideo, setActiveVideo] = useState<ActiveVideoState | null>(null);
+
+  const handleOpenVideo = async (proj: (typeof projects)[0]) => {
+    const src = await proj.loadVideo();
+    setActiveVideo({
+      src,
+      poster: proj.poster,
+      title: proj.title,
+    });
+  };
+
+  useEffect(() => {
+    if (!activeVideo) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveVideo(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeVideo]);
 
   return (
     <section id="projects" className="py-32 relative overflow-hidden bg-[#F9FAFB] dark:bg-[#0A0A0A] text-gray-900 dark:text-white">
@@ -210,7 +243,7 @@ export function Projects() {
         {/* Sticky Deck Layout */}
         <div className="flex flex-col relative pb-32">
           {projects.map((proj, i) => (
-            <ProjectCard key={i} proj={proj} i={i} onPlayVideo={(url) => setActiveVideo(url)} />
+            <ProjectCard key={i} proj={proj} i={i} onPlayVideo={handleOpenVideo} />
           ))}
         </div>
       </div>
@@ -222,6 +255,9 @@ export function Projects() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${activeVideo.title} demo video`}
             className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-8 bg-black/80 backdrop-blur-md"
             onClick={() => setActiveVideo(null)}
           >
@@ -234,15 +270,20 @@ export function Projects() {
               onClick={(e) => e.stopPropagation()}
             >
               <button 
+                type="button"
+                aria-label="Close video modal"
                 onClick={() => setActiveVideo(null)}
-                className="absolute top-4 right-4 z-10 w-10 h-10 bg-black/50 hover:bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white transition-colors"
+                className="absolute top-4 right-4 z-10 w-10 h-10 bg-black/50 hover:bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white transition-colors focus-visible:outline-2 focus-visible:outline-white"
               >
-                <X size={24} />
+                <X size={24} aria-hidden="true" />
               </button>
               <video 
-                src={activeVideo} 
+                src={activeVideo.src} 
+                poster={activeVideo.poster}
                 controls 
                 autoPlay 
+                playsInline
+                preload="none"
                 className="w-full h-full object-contain bg-black"
               />
             </motion.div>

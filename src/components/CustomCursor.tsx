@@ -3,6 +3,7 @@ import { motion, useMotionValue, useSpring } from 'framer-motion';
 
 export function CustomCursor() {
   const [isPointer, setIsPointer] = useState(false);
+  const [isActive, setIsActive] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   // Motion values for the inner dot
@@ -12,6 +13,16 @@ export function CustomCursor() {
   const cursorYSpring = useSpring(cursorY, { damping: 25, stiffness: 400, mass: 0.5 });
 
   useEffect(() => {
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+
+    const activate = () => setIsActive(true);
+    window.addEventListener('mousemove', activate, { once: true, passive: true });
+    return () => window.removeEventListener('mousemove', activate);
+  }, []);
+
+  useEffect(() => {
+    if (!isActive || window.matchMedia('(pointer: coarse)').matches) return;
+
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -31,6 +42,14 @@ export function CustomCursor() {
     let mouseY = -100;
     let lastMouseX = -100;
     let lastMouseY = -100;
+    let needsRender = false;
+    let animationFrameId: number | null = null;
+
+    const scheduleRender = () => {
+      if (animationFrameId === null) {
+        animationFrameId = requestAnimationFrame(render);
+      }
+    };
 
     const moveCursor = (e: MouseEvent) => {
       cursorX.set(e.clientX);
@@ -60,27 +79,23 @@ export function CustomCursor() {
       }
       lastMouseX = mouseX;
       lastMouseY = mouseY;
+      needsRender = true;
+      scheduleRender();
     };
 
     const handleMouseOver = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      // Check if hovering over a clickable element
-      if (
-        window.getComputedStyle(target).cursor === 'pointer' ||
-        target.tagName.toLowerCase() === 'a' ||
-        target.tagName.toLowerCase() === 'button'
-      ) {
-        setIsPointer(true);
-      } else {
-        setIsPointer(false);
-      }
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      setIsPointer(Boolean(target.closest('a, button, [role="button"], input, textarea, select')));
     };
 
-    window.addEventListener('mousemove', moveCursor);
-    window.addEventListener('mouseover', handleMouseOver);
+    window.addEventListener('mousemove', moveCursor, { passive: true });
+    window.addEventListener('mouseover', handleMouseOver, { passive: true });
 
-    let animationFrameId: number;
     const render = () => {
+      animationFrameId = null;
+      if (!needsRender && particles.length === 0) return;
+
       // Clear the canvas completely each frame
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       
@@ -116,19 +131,23 @@ export function CustomCursor() {
       
       // Remove dead particles
       particles = particles.filter(p => p.life > 0);
-      animationFrameId = requestAnimationFrame(render);
+      needsRender = false;
+      if (particles.length > 0) {
+        scheduleRender();
+      }
     };
-    render();
 
     return () => {
       window.removeEventListener('mousemove', moveCursor);
       window.removeEventListener('mouseover', handleMouseOver);
       window.removeEventListener('resize', resize);
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+      }
     };
-  }, [cursorX, cursorY]);
+  }, [isActive, cursorX, cursorY]);
 
-  if (typeof window === 'undefined') return null;
+  if (typeof window === 'undefined' || !isActive) return null;
 
   return (
     <>

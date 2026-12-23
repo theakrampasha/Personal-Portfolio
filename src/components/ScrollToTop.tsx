@@ -35,10 +35,12 @@ export function ScrollToTop() {
           className="fixed bottom-8 right-8 z-[100]"
         >
           <motion.button
+            type="button"
+            aria-label="Scroll to top"
             onClick={scrollToTop}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="group relative flex items-center justify-center w-14 h-14 rounded-full cursor-pointer outline-none isolate"
+            className="group relative flex items-center justify-center w-14 h-14 rounded-full cursor-pointer outline-none isolate focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6EB5FF]"
           >
             {/* Soft glowing background behind the button */}
             <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#6EB5FF]/40 to-[#3B82F6]/40 dark:from-[#3B82F6]/40 dark:to-[#E882B4]/40 blur-[8px] group-hover:blur-[12px] group-hover:opacity-80 transition-all duration-500 -z-20" />
@@ -48,6 +50,7 @@ export function ScrollToTop() {
 
             {/* Scroll Progress Ring SVG */}
             <svg
+              aria-hidden="true"
               className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none drop-shadow-sm"
               viewBox="0 0 100 100"
             >
@@ -80,7 +83,7 @@ export function ScrollToTop() {
               transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
               className="relative z-10 text-blue-600 dark:text-pink-400 drop-shadow-sm group-hover:text-blue-700 dark:group-hover:text-pink-300 transition-colors duration-300"
             >
-              <ArrowUp size={24} className="stroke-[2.5px]" />
+              <ArrowUp size={24} className="stroke-[2.5px]" aria-hidden="true" />
             </motion.div>
 
             {/* Ripple effect on hover/active */}

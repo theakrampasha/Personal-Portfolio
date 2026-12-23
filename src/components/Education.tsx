@@ -176,10 +176,10 @@ export function Education() {
             <div className="w-16 h-1 bg-[#6EB5FF] rounded-full"></div>
           </motion.div>
 
-          <div className="w-full max-w-sm mx-auto group perspective-[1000px]">
+          <div tabIndex={0} className="w-full max-w-sm mx-auto group perspective-[1000px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#6EB5FF] rounded-[2.5rem]">
             <motion.div 
               variants={itemVariants}
-              className="relative w-full h-[450px] transition-all duration-1000 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] shadow-2xl rounded-[2.5rem]"
+              className="relative w-full h-[450px] transition-all duration-1000 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] group-focus-within:[transform:rotateY(180deg)] shadow-2xl rounded-[2.5rem]"
             >
               
               {/* Front Face */}

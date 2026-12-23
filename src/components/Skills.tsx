@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { TiltCard } from './TiltCard';
 
 const skills = {
-  Languages: ['Java', 'Python', 'JavaScript', 'SQL'],
+  'Programming Languages': ['Java', 'Python', 'JavaScript', 'SQL'],
   Frontend: ['React', 'HTML', 'CSS', 'Bootstrap'],
   'Backend & Frameworks': ['Spring Boot', 'Spring', 'Hibernate', 'Servlets', 'J2EE', 'JDBC'],
   'AI & Machine Learning': ['AI', 'Machine Learning (Basics)'],
@@ -72,7 +72,7 @@ function AnimatedCard({ category, items, index, colors }: { category: string, it
                 //@ts-ignore
                 transition={{ 
                   delay: 0.2 + (i * 0.05),
-                  y: { duration: 2 + Math.random() * 2, repeat: Infinity, ease: "easeInOut", delay: Math.random() },
+                  y: { duration: 2 + ((i % 4) * 0.5), repeat: Infinity, ease: "easeInOut", delay: (i % 3) * 0.3 },
                   scale: { type: "spring", stiffness: 400, damping: 15 },
                   rotate: { type: "spring", stiffness: 400, damping: 15 }
                 }}
@@ -102,8 +102,8 @@ export function Skills() {
     <section id="skills" className="py-32 relative overflow-hidden bg-[#F9FAFB] dark:bg-[#0A0A0A] text-gray-900 dark:text-white">
 
       {/* Background ambient orbs */}
-      <div className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-[#F4845F] mix-blend-multiply dark:mix-blend-screen filter blur-[150px] opacity-40 dark:opacity-10 pointer-events-none animate-pulse"></div>
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-[#6EB5FF] mix-blend-multiply dark:mix-blend-screen filter blur-[150px] opacity-40 dark:opacity-10 pointer-events-none" style={{ animation: 'pulse 4s infinite alternate-reverse' }}></div>
+      <div aria-hidden="true" className="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-[#F4845F] mix-blend-multiply dark:mix-blend-screen filter blur-[150px] opacity-40 dark:opacity-10 pointer-events-none animate-pulse"></div>
+      <div aria-hidden="true" className="absolute bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-[#6EB5FF] mix-blend-multiply dark:mix-blend-screen filter blur-[150px] opacity-40 dark:opacity-10 pointer-events-none" style={{ animation: 'pulse 4s infinite alternate-reverse' }}></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-8 relative z-20">
         

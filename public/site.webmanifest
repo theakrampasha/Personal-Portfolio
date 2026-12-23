@@ -1,0 +1,22 @@
+{
+  "name": "Akram Pasha | Software Engineer & Full Stack Developer",
+  "short_name": "Akram Pasha",
+  "description": "Portfolio of Akram Pasha, Software Engineer & Java Full Stack Developer specializing in React.js, Spring Boot, Python, and AI applications.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0A0A",
+  "theme_color": "#0A0A0A",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/og-image.png",
+      "sizes": "1200x630",
+      "type": "image/png"
+    }
+  ]
+}
